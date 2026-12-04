@@ -151,6 +151,8 @@ Note 2 - Depending on your build history, you may find some of the Identifiers a
 1. Click "Confirm".
 1. Remember to do this for each of the identifiers above.
 
+Enabling App Groups in the identifier workflow does not select the group for you. If an archive reports that a provisioning profile does not support `group.com.TEAMID.loopkit.LoopGroup`, verify these assignments, then run **3. Create Certificates** with **Recreate all App Store provisioning profiles** enabled. This refreshes the profiles without revoking the distribution certificate. Run **4. Build Loop** again afterward.
+
 ### Add Time Sensitive Capability
 
 For the Loop Identifier, you must manually add a capability if it is not already selected.

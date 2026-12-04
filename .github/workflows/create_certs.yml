@@ -1,7 +1,14 @@
 name: 3. Create Certificates
 run-name: Create Certificates (${{ github.ref_name }})
 
-on: [workflow_call, workflow_dispatch]
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      refresh_profiles:
+        description: Recreate all App Store provisioning profiles
+        type: boolean
+        default: false
 
 env:
   TEAMID: ${{ secrets.TEAMID }}
@@ -54,6 +61,8 @@ jobs:
       # Create or update Distribution certificate and provisioning profiles
       - name: Check and create or update Distribution certificate and profiles if needed
         id: certs
+        env:
+          REFRESH_PROFILES: ${{ inputs.refresh_profiles == true }}
         run: |
           echo "Running Fastlane certs lane..."
           # Continue on errors without annotating an exit code; set_output fails the job if no renewal follows
